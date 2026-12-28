@@ -1,0 +1,28 @@
+<div class="chat-wrapper">
+  <header class="chat-header">
+    <span>🤖 Ollama Engine — Angular</span>
+  </header>
+
+  <div class="message-feed">
+    @for (msg of messages(); track $index) {
+      <div class="message-bubble" [ngClass]="msg.role">
+        <!-- The data attribute handles dynamic variable binding as tokens stream in -->
+        <markdown [data]="msg.content"></markdown>
+      </div>
+    }
+    @if (isThinking() && messages()[messages().length - 1]?.content === '') {
+      <div class="message-bubble assistant thinking">🟡 Thinking...</div>
+    }
+  </div>
+
+  <div class="input-tray">
+    <input 
+      type="text" 
+      [ngModel]="userInput()" 
+      (ngModelChange)="userInput.set($event)"
+      (keyup.enter)="sendMessage()"
+      placeholder="Enter query..." 
+      [disabled]="isThinking()" />
+    <button (click)="sendMessage()" [disabled]="isThinking() || !userInput().trim()">Send</button>
+  </div>
+</div>
